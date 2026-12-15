@@ -77,18 +77,18 @@ export default function InternDetailModal({ intern, schedule, now, onClose }) {
                     if (info.offset.y > 120 || info.velocity.y > 500) onClose();
                 }}
                 className="relative z-10 w-full sm:max-w-lg bg-canvas dark:bg-[#0f172a] border border-slate-200 dark:border-white/10
-          rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto transition-colors"
+          rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col overflow-hidden transition-colors"
             >
                 {/* Drag handle (mobile): pull down to close */}
                 <div
-                    className="flex justify-center pt-3 pb-1 sm:hidden touch-none cursor-grab"
+                    className="shrink-0 flex justify-center pt-3 pb-1 sm:hidden touch-none cursor-grab"
                     onPointerDown={(e) => dragControls.start(e)}
                     aria-hidden="true"
                 >
                     <div className="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full" />
                 </div>
 
-                <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 pt-4 pb-5 border-b border-slate-200 dark:border-white/10 transition-colors">
+                <div className="shrink-0 flex items-center gap-3 sm:gap-4 px-4 sm:px-6 pt-4 pb-5 border-b border-slate-200 dark:border-white/10 transition-colors">
                     <InternAvatar intern={intern} size="lg" />
                     <div className="flex-1 min-w-0">
                         <h2 id={titleId} className="text-lg font-bold text-slate-900 dark:text-white transition-colors">
@@ -119,7 +119,11 @@ export default function InternDetailModal({ intern, schedule, now, onClose }) {
                     </button>
                 </div>
 
-                <div className="px-4 sm:px-6 py-4 space-y-3">
+                <div
+                    tabIndex={0}
+                    aria-label="Weekly schedule"
+                    className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 pt-4 pb-6 space-y-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+                >
                     <div className="flex items-center gap-2 mb-4 text-slate-600 dark:text-slate-400 transition-colors">
                         <CalendarDays size={18} strokeWidth={2} aria-hidden="true" />
                         <h3 className="text-xs font-semibold uppercase tracking-wider">Full weekly schedule</h3>
@@ -177,7 +181,6 @@ export default function InternDetailModal({ intern, schedule, now, onClose }) {
                         );
                     })}
                 </div>
-                <div className="h-4" />
             </motion.div>
         </div>,
         document.body,

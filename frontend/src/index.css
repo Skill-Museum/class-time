@@ -38,13 +38,38 @@
         sans-serif;
 }
 
-/* Hide scrollbars while keeping scroll functionality */
-.scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+/* Native widgets (scrollbars, select menus) follow the app theme */
+html {
+    color-scheme: light;
 }
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
+html.dark {
+    color-scheme: dark;
+}
+
+/* Thin, theme-tinted scrollbars instead of the chunky OS default */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(100 116 139 / 0.35) transparent;
+}
+.dark * {
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+/* Safari doesn't support scrollbar-color yet */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(100 116 139 / 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.18);
 }
 
 /* Smooth scroll */
