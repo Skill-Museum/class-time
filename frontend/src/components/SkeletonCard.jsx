@@ -2,7 +2,7 @@ import React from "react";
 
 export default function SkeletonCard() {
     return (
-        <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 w-full h-40 animate-pulse flex flex-col justify-between shadow-sm dark:shadow-none">
+        <div className="bg-paper dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 w-full h-40 animate-pulse flex flex-col justify-between">
             {/* Top half */}
             <div className="flex gap-3">
                 {/* Avatar skeleton */}

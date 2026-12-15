@@ -1,30 +1,35 @@
 import { useState, useEffect } from "react";
 
+// "system" (default) follows the OS and updates live; "light"/"dark" are explicit picks.
+// index.html applies the same rule before first paint.
+const ORDER = ["system", "light", "dark"];
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+
 export function useTheme() {
-    const [theme, setTheme] = useState(() => {
-        if (
-            typeof localStorage !== "undefined" &&
-            localStorage.getItem("theme")
-        ) {
-            return localStorage.getItem("theme");
-        }
-        // Default to dark mode because the app was originally dark completely
-        return "dark";
+    const [mode, setMode] = useState(() => {
+        const saved = localStorage.getItem("theme");
+        return saved === "light" || saved === "dark" ? saved : "system";
     });
+    const [systemDark, setSystemDark] = useState(media.matches);
 
     useEffect(() => {
-        const root = document.documentElement;
-        if (theme === "dark") {
-            root.classList.add("dark");
-        } else {
-            root.classList.remove("dark");
-        }
-        localStorage.setItem("theme", theme);
+        const onChange = (e) => setSystemDark(e.matches);
+        media.addEventListener("change", onChange);
+        return () => media.removeEventListener("change", onChange);
+    }, []);
+
+    const theme = mode === "system" ? (systemDark ? "dark" : "light") : mode;
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", theme === "dark");
     }, [theme]);
 
-    const toggleTheme = () => {
-        setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    const cycleTheme = () => {
+        const next = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+        if (next === "system") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", next);
+        setMode(next);
     };
 
-    return { theme, toggleTheme };
+    return { mode, theme, cycleTheme };
 }
