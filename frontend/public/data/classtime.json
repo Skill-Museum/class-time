@@ -1,5 +1,5 @@
 {
-    "departments": ["Development", "Robotic"],
+    "departments": ["Development", "Robotics"],
     "interns": [
         {
             "id": "pp",
@@ -28,7 +28,7 @@
         {
             "id": "ss",
             "name": "Shubham Subedi",
-            "department": "Robotic",
+            "department": "Robotics",
             "image": null
         }
     ],
