@@ -47,3 +47,11 @@ test("sharedFreeGaps", () => {
     // back-to-back leaves no gap; slots cover whole range
     assert.deepEqual(sharedFreeGaps([[S("06:00", "08:00"), S("08:00", "10:00")]], 360, 600), []);
 });
+
+import { formatRange } from "./helpers.js";
+
+test("formatRange", () => {
+    assert.equal(formatRange("07:00", "08:30"), "7:00–8:30 AM");
+    assert.equal(formatRange("11:00", "13:00"), "11:00 AM–1:00 PM");
+    assert.equal(formatRange("14:00", "16:00"), "2:00–4:00 PM");
+});

@@ -1,10 +1,16 @@
 import { formatTime, formatMinutes, minutesUntil } from "../utils/helpers";
 
-const STYLES = {
-    "in-class": "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/25",
-    free: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-    done: "bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20",
-    "free-day": "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25",
+const TEXT = {
+    "in-class": "text-red-700 dark:text-red-400",
+    free: "text-emerald-700 dark:text-emerald-400",
+    done: "text-slate-600 dark:text-slate-400",
+    "free-day": "text-amber-700 dark:text-amber-400",
+};
+const BOX = {
+    "in-class": "bg-red-500/10 border-red-500/25",
+    free: "bg-emerald-500/10 border-emerald-500/25",
+    done: "bg-slate-500/10 border-slate-500/20",
+    "free-day": "bg-amber-500/10 border-amber-500/25",
 };
 
 function statusText(status, hasSlots, now) {
@@ -17,15 +23,17 @@ function statusText(status, hasSlots, now) {
     return { key: "done", label: "Done for today" };
 }
 
-export default function StatusBadge({ status, hasSlots, now }) {
+// plain: coloured text only (dense lists); default: pill
+export default function StatusBadge({ status, hasSlots, now, plain = false }) {
     const { key, label, extra } = statusText(status, hasSlots, now);
+    const look = plain
+        ? "text-xs"
+        : `px-2 py-0.5 rounded-full text-[11px] border whitespace-nowrap ${BOX[key]}`;
     return (
-        <span
-            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap tabular-nums ${STYLES[key]}`}
-        >
+        <span className={`inline-flex flex-wrap items-center gap-x-1.5 font-semibold tabular-nums ${look} ${TEXT[key]}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
             {label}
-            {extra && <span className="font-medium opacity-80">({extra})</span>}
+            {extra && <span className="font-medium">({extra})</span>}
         </span>
     );
 }

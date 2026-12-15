@@ -34,6 +34,13 @@ export function getInitials(name = "") {
         .join("");
 }
 
+// ("07:00","08:30") -> "7:00–8:30 AM"; keeps both periods when they differ
+export function formatRange(start, end) {
+    const a = formatTime(start);
+    const b = formatTime(end);
+    return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)}–${b}` : `${a}–${b}`;
+}
+
 // "09:00" -> "9:00 AM"
 export function formatTime(t = "") {
     const [h, m] = t.split(":").map(Number);
