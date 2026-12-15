@@ -21,7 +21,7 @@ export default function TimelineView({ interns, schedules, selectedDay, isToday,
         const line = box?.querySelector("[data-now-line]");
         if (!line || box.scrollWidth <= box.clientWidth) return;
         const x = line.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
-        const nameCol = 160; // w-40 sticky column covers the left edge
+        const nameCol = box.querySelector("[data-name-col]")?.offsetWidth ?? 0; // sticky column covers the left edge
         box.scrollLeft = x - nameCol - (box.clientWidth - nameCol) / 2;
     }, [selectedDay, showNow]);
 
@@ -53,10 +53,10 @@ export default function TimelineView({ interns, schedules, selectedDay, isToday,
     return (
         <div className="space-y-2">
             <div ref={scrollRef} className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-paper dark:bg-white/3">
-                <div className="min-w-[640px]">
+                <div className="min-w-[560px] sm:min-w-[640px]">
                     {/* Hour axis */}
                     <div className="flex border-b border-slate-200 dark:border-white/10" aria-hidden="true">
-                        <div className="w-40 shrink-0 sticky left-0 z-20 bg-paper dark:bg-[#0b1324]" />
+                        <div data-name-col className="w-28 sm:w-40 shrink-0 sticky left-0 z-20 bg-paper dark:bg-[#0b1324]" />
                         <div className="relative flex-1 h-9 ml-6 mr-6">
                             {freeBands()}
                             {hours.map((h) => (
@@ -86,7 +86,7 @@ export default function TimelineView({ interns, schedules, selectedDay, isToday,
                             const busy = st?.state === "in-class";
                             return (
                                 <li key={intern.id} className="flex items-center border-b last:border-b-0 border-slate-100 dark:border-white/5">
-                                    <div className="w-40 shrink-0 sticky left-0 z-20 bg-paper dark:bg-[#0b1324] px-3 py-2.5 flex items-center gap-2">
+                                    <div className="w-28 sm:w-40 shrink-0 sticky left-0 z-20 bg-paper dark:bg-[#0b1324] px-2 sm:px-3 py-2.5 flex items-center gap-2">
                                         <span className="relative shrink-0">
                                             <InternAvatar intern={intern} size="sm" />
                                             {st && (

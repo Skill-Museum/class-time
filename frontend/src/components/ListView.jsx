@@ -9,9 +9,9 @@ const TH = "text-left px-4 py-3 text-xs font-semibold text-slate-600 dark:text-s
 export default function ListView({ interns, schedules, selectedDay, isToday, now, showDept, onClickIntern }) {
     return (
         <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-paper dark:bg-transparent transition-colors">
-            <table className="w-full text-sm border-collapse">
+            <table className="block sm:table w-full text-sm border-collapse">
                 <caption className="sr-only">Class times on {DAY_LABELS[selectedDay]}</caption>
-                <thead>
+                <thead className="hidden sm:table-header-group">
                     <tr className="border-b border-slate-200 dark:border-white/10 bg-canvas/60 dark:bg-white/3 transition-colors">
                         <th scope="col" className={TH}>Member</th>
                         {showDept && <th scope="col" className={`${TH} hidden sm:table-cell`}>Department</th>}
@@ -20,7 +20,7 @@ export default function ListView({ interns, schedules, selectedDay, isToday, now
                         <th scope="col" className="w-10"><span className="sr-only">Open</span></th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className="block sm:table-row-group">
                     {interns.map((intern, idx) => {
                         const slots = schedules?.[intern.id]?.[selectedDay] || [];
                         const hasClass = slots.length > 0;
@@ -32,12 +32,12 @@ export default function ListView({ interns, schedules, selectedDay, isToday, now
                                 key={intern.id}
                                 onClick={(e) => onClickIntern(intern, e.currentTarget.querySelector("button"))}
                                 className={[
-                                    "border-b border-slate-100 dark:border-white/5 cursor-pointer transition-all duration-150",
+                                    "flex flex-col gap-2 py-3 sm:table-row sm:py-0 border-b last:border-b-0 border-slate-100 dark:border-white/5 cursor-pointer transition-all duration-150",
                                     "hover:bg-canvas/70 dark:hover:bg-white/5 group has-[:focus-visible]:bg-brand-500/5",
                                     idx % 2 === 0 ? "bg-transparent" : "bg-canvas/30 dark:bg-white/[0.02]",
                                 ].join(" ")}
                             >
-                                <td className="px-4 py-3">
+                                <td className="block sm:table-cell px-4 sm:py-3">
                                     <div className="flex items-center gap-3">
                                         <InternAvatar intern={intern} size="sm" />
                                         <div>
@@ -66,7 +66,7 @@ export default function ListView({ interns, schedules, selectedDay, isToday, now
                                     </td>
                                 )}
 
-                                <td className="px-4 py-3">
+                                <td className="block sm:table-cell pl-15 pr-4 sm:px-4 sm:py-3">
                                     {hasClass ? (
                                         <div className="flex flex-wrap gap-1.5">
                                             {slots.map((slot, i) => (
@@ -95,7 +95,7 @@ export default function ListView({ interns, schedules, selectedDay, isToday, now
                                     </span>
                                 </td>
 
-                                <td className="px-3 py-3 text-center" aria-hidden="true">
+                                <td className="hidden sm:table-cell px-3 py-3 text-center" aria-hidden="true">
                                     <ChevronRight
                                         size={16}
                                         className="text-slate-400 dark:text-slate-600 group-hover:text-brand-600 dark:group-hover:text-brand-400 group-hover:translate-x-0.5 transition-all mx-auto"

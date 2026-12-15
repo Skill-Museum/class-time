@@ -88,17 +88,22 @@ export default function InternDetailModal({ intern, schedule, now, onClose }) {
                     <div className="w-10 h-1 bg-slate-300 dark:bg-white/20 rounded-full" />
                 </div>
 
-                <div className="flex items-center gap-4 px-6 pt-4 pb-5 border-b border-slate-200 dark:border-white/10 transition-colors">
+                <div className="flex items-center gap-3 sm:gap-4 px-4 sm:px-6 pt-4 pb-5 border-b border-slate-200 dark:border-white/10 transition-colors">
                     <InternAvatar intern={intern} size="lg" />
                     <div className="flex-1 min-w-0">
                         <h2 id={titleId} className="text-lg font-bold text-slate-900 dark:text-white transition-colors">
                             {intern.name}
                         </h2>
-                        <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-medium border ${dept.bg} ${dept.text} ${dept.border}`}>
-                            {intern.department}
-                        </span>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium border ${dept.bg} ${dept.text} ${dept.border}`}>
+                                {intern.department}
+                            </span>
+                            <span className="sm:hidden text-xs text-slate-600 dark:text-slate-400 tabular-nums">
+                                {totalClasses} classes/wk
+                            </span>
+                        </div>
                     </div>
-                    <div className="text-center">
+                    <div className="hidden sm:block text-center">
                         <div className="text-2xl font-bold text-brand-700 dark:text-brand-400 transition-colors">{totalClasses}</div>
                         <div className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wide">classes/wk</div>
                     </div>
@@ -114,7 +119,7 @@ export default function InternDetailModal({ intern, schedule, now, onClose }) {
                     </button>
                 </div>
 
-                <div className="px-6 py-4 space-y-3">
+                <div className="px-4 sm:px-6 py-4 space-y-3">
                     <div className="flex items-center gap-2 mb-4 text-slate-600 dark:text-slate-400 transition-colors">
                         <CalendarDays size={18} strokeWidth={2} aria-hidden="true" />
                         <h3 className="text-xs font-semibold uppercase tracking-wider">Full weekly schedule</h3>

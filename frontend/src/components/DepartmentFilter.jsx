@@ -13,7 +13,7 @@ export default function DepartmentFilter({ departments, selected, onSelect }) {
                 const isActive = selected === dept;
                 const active =
                     dept === "All"
-                        ? "bg-slate-700 dark:bg-brand-500 text-white border-slate-600 dark:border-brand-500"
+                        ? "bg-slate-700 dark:bg-brand-600 text-white border-slate-600 dark:border-brand-600"
                         : deptStyle(dept).active;
                 return (
                     <button
