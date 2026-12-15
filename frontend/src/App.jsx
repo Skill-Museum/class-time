@@ -1,9 +1,10 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { LayoutGrid, List, GanttChart, AlertTriangle, RotateCw } from "lucide-react";
+import { LayoutGrid, List, GanttChart, AlertTriangle, RotateCw, WifiOff } from "lucide-react";
 import { useClassData } from "./hooks/useClassData";
 import { useLiveTime } from "./hooks/useLiveTime";
+import { useOnline } from "./hooks/useOnline";
 import { DAYS, DAY_LABELS, formatTime, getStatus, toMinutes } from "./utils/helpers";
 import Header from "./components/Header";
 import DaySelector from "./components/DaySelector";
@@ -26,6 +27,17 @@ const PAGE = "min-h-screen bg-canvas dark:bg-[#060d19] transition-colors duratio
 
 function SchedulePage() {
     const { data, loading, error, reload } = useClassData();
+    const online = useOnline();
+    const wasOffline = useRef(false);
+
+    // Back online after being offline: fetch the latest schedule
+    useEffect(() => {
+        if (!online) wasOffline.current = true;
+        else if (wasOffline.current) {
+            wasOffline.current = false;
+            reload();
+        }
+    }, [online, reload]);
     const now = useLiveTime();
     const today = DAYS[now.getDay()];
     const searchRef = useRef(null);
@@ -219,7 +231,17 @@ function SchedulePage() {
             <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6 flex flex-col min-h-screen">
                 <Header now={now} />
 
-                <main className="space-y-6 flex-1 flex flex-col">
+                <main className="space-y-6 flex-1 flex flex-col min-w-0">
+                    {!online && (
+                        <p
+                            role="status"
+                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-sm font-medium text-amber-800 dark:text-amber-300"
+                        >
+                            <WifiOff size={16} aria-hidden="true" />
+                            Offline, showing saved schedule
+                        </p>
+                    )}
+
                     <section aria-label="Filters" className="space-y-3">
                         <DaySelector selectedDay={selectedDay} onSelect={setDay} now={now} />
                         <DepartmentFilter

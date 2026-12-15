@@ -1,5 +1,6 @@
 import { useTheme } from "../hooks/useTheme";
-import { Sun, Moon, Monitor } from "lucide-react";
+import { useInstallPrompt } from "../hooks/useInstallPrompt";
+import { Sun, Moon, Monitor, Download } from "lucide-react";
 
 const THEME_UI = {
     system: { Icon: Monitor, label: "Theme: system. Switch to light" },
@@ -9,6 +10,7 @@ const THEME_UI = {
 
 export default function Header({ now }) {
     const { mode, cycleTheme } = useTheme();
+    const { canInstall, install } = useInstallPrompt();
     const { Icon: ThemeIcon, label: themeLabel } = THEME_UI[mode];
     const todayFull = now.toLocaleDateString("en-US", {
         weekday: "long",
@@ -24,9 +26,9 @@ export default function Header({ now }) {
     const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
     return (
-        <header className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden">
+        <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden">
                     <img src="/Skill-Museum.png" alt="" />
                 </div>
                 <div>
@@ -39,8 +41,9 @@ export default function Header({ now }) {
                 </div>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3">
-                <div className="flex items-center gap-2 bg-paper dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-2.5 sm:px-3 py-2 transition-colors">
+            <div className="flex items-center gap-1.5 sm:gap-3 ml-auto">
+                {/* Below 360px the phone status bar already shows the time */}
+                <div className="max-[359px]:hidden flex items-center gap-2 bg-paper dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl px-2 sm:px-3 py-1.5 sm:py-2 transition-colors">
                     <div className="hidden sm:block w-2 h-2 rounded-full bg-brand-500 dark:bg-brand-400 motion-safe:animate-pulse" aria-hidden="true" />
                     <time
                         dateTime={now.toISOString()}
@@ -53,10 +56,18 @@ export default function Header({ now }) {
                     </time>
                 </div>
 
+                {canInstall && (
+                    <button onClick={install} title="Install app" aria-label="Install app" className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-slate-200/50 dark:bg-white/5
+            hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 transition-all border border-slate-300/50 dark:border-white/10
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
+                        <Download size={18} />
+                    </button>
+                )}
+
                 <button
                     onClick={cycleTheme}
                     title={themeLabel}
-                    className="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-200/50 dark:bg-white/5
+                    className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl bg-slate-200/50 dark:bg-white/5
             hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 transition-all border border-slate-300/50 dark:border-white/10
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                     aria-label={themeLabel}

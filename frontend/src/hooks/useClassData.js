@@ -31,11 +31,12 @@ export function useClassData() {
         };
     }, [attempt]);
 
+    const hasData = data !== null;
     const reload = useCallback(() => {
-        setLoading(true);
+        if (!hasData) setLoading(true); // with data on screen, refresh quietly
         setError(null);
         setAttempt((a) => a + 1);
-    }, []);
+    }, [hasData]);
 
     return { data, loading, error, reload };
 }
