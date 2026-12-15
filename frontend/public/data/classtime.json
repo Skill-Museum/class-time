@@ -1,45 +1,9 @@
 {
-    "departments": ["Robotics", "Robo", "Development"],
+    "departments": ["Development"],
     "interns": [
         {
-            "id": "sr",
-            "name": "Satyam Regmi",
-            "department": "Development",
-            "image": null
-        },
-        {
-            "id": "ak",
-            "name": "Aayush Katwal",
-            "department": "Development",
-            "image": null
-        },
-        {
-            "id": "as",
-            "name": "Anupam Sigdel",
-            "department": "Development",
-            "image": null
-        },
-        {
-            "id": "bp",
-            "name": "Bibek Poudel",
-            "department": "Development",
-            "image": null
-        },
-        {
-            "id": "jb",
-            "name": "Jitendra Bhujel",
-            "department": "Robotics",
-            "image": null
-        },
-        {
-            "id": "ag",
-            "name": "Anuja Gautam",
-            "department": "Robo",
-            "image": null
-        },
-        {
-            "id": "an",
-            "name": "Aryan Neupane",
+            "id": "pp",
+            "name": "Prayan Piya",
             "department": "Development",
             "image": null
         },
@@ -50,211 +14,93 @@
             "image": null
         },
         {
-            "id": "ss",
-            "name": "Shubham Subedi",
-            "department": "Robotics",
+            "id": "um",
+            "name": "Unisha Maharjan",
+            "department": "Development",
             "image": null
         },
         {
-            "id": "skc",
-            "name": "Saman KC",
-            "department": "Robotics",
-            "image": null
-        },
-        {
-            "id": "ik",
-            "name": "Isha Karki",
-            "department": "Robo",
-            "image": null
-        },
-        {
-            "id": "sk",
-            "name": "Shoumant Khadka",
-            "department": "Robotics",
-            "image": null
-        },
-        {
-            "id": "pp",
-            "name": "Prayan Piya",
+            "id": "ars",
+            "name": "Arnav Shrestha",
             "department": "Development",
             "image": null
         }
     ],
     "schedules": {
-        "an": {
-            "sunday": [{ "start": "07:00", "end": "09:00" }],
-            "monday": [
-                { "start": "10:00", "end": "12:00" },
-                { "start": "13:00", "end": "15:00" }
-            ],
-            "tuesday": [{ "start": "10:00", "end": "12:30" }],
-            "wednesday": [{ "start": "09:00", "end": "11:00" }],
-            "thursday": [],
-            "friday": [{ "start": "09:00", "end": "11:30" }],
-            "saturday": []
-        },
-        "sb": {
-            "sunday": [{ "start": "07:00", "end": "09:00" }],
-            "monday": [
-                { "start": "09:00", "end": "11:00" },
-                { "start": "12:00", "end": "14:00" }
-            ],
-            "tuesday": [
-                { "start": "10:00", "end": "11:30" },
-                { "start": "13:00", "end": "14:30" }
-            ],
-            "wednesday": [
-                { "start": "08:30", "end": "10:00" },
-                { "start": "11:30", "end": "13:00" }
-            ],
-            "thursday": [
-                { "start": "09:00", "end": "10:00" },
-                { "start": "10:00", "end": "11:00" },
-                { "start": "12:00", "end": "14:00" }
-            ],
-            "friday": [
-                { "start": "09:00", "end": "11:00" },
-                { "start": "12:00", "end": "13:00" }
-            ],
-            "saturday": []
-        },
-        "ss": {
-            "sunday": [{ "start": "11:00", "end": "13:00" }],
-            "monday": [
-                { "start": "11:00", "end": "13:00" },
+        "pp": {
+            "sunday": [
+                { "start": "08:00", "end": "10:30" },
                 { "start": "14:00", "end": "16:00" }
             ],
-            "tuesday": [
-                { "start": "10:00", "end": "11:30" },
-                { "start": "13:00", "end": "14:30" }
-            ],
-            "wednesday": [
-                { "start": "08:30", "end": "10:00" },
-                { "start": "11:30", "end": "13:00" }
-            ],
-            "thursday": [
-                { "start": "13:00", "end": "14:00" },
-                { "start": "14:00", "end": "15:00" }
-            ],
-            "friday": [
-                { "start": "08:00", "end": "10:00" },
-                { "start": "10:30", "end": "11:30" },
-                { "start": "12:00", "end": "13:00" }
-            ],
-            "saturday": []
-        },
-        "skc": {
-            "sunday": [
-                { "start": "09:00", "end": "11:00" },
-                { "start": "12:00", "end": "14:00" }
-            ],
-            "monday": [{ "start": "13:00", "end": "15:30" }],
-            "tuesday": [{ "start": "08:00", "end": "10:30" }],
-            "wednesday": [{ "start": "12:00", "end": "14:00" }],
-            "thursday": [
-                { "start": "09:00", "end": "11:00" },
-                { "start": "12:00", "end": "14:30" }
-            ],
-            "friday": [
-                { "start": "10:00", "end": "12:00" },
-                { "start": "13:00", "end": "15:00" }
-            ],
-            "saturday": []
-        },
-        "ik": {
-            "sunday": [{ "start": "11:00", "end": "13:00" }],
             "monday": [
-                { "start": "10:00", "end": "12:00" },
-                { "start": "13:30", "end": "15:00" }
-            ],
-            "tuesday": [],
-            "wednesday": [{ "start": "10:00", "end": "12:00" }],
-            "thursday": [{ "start": "12:30", "end": "15:00" }],
-            "friday": [{ "start": "10:30", "end": "13:00" }],
-            "saturday": []
-        },
-        "sk": {
-            "sunday": [
-                { "start": "09:00", "end": "11:00" },
-                { "start": "12:00", "end": "14:30" }
-            ],
-            "monday": [{ "start": "09:30", "end": "11:30" }],
-            "tuesday": [{ "start": "10:00", "end": "12:00" }],
-            "wednesday": [{ "start": "12:00", "end": "14:00" }],
-            "thursday": [{ "start": "10:30", "end": "13:00" }],
-            "friday": [],
-            "saturday": []
-        },
-        "pp": {
-            "sunday": [{ "start": "08:00", "end": "10:30" }],
-            "monday": [
-                { "start": "11:00", "end": "13:00" },
-                { "start": "14:00", "end": "16:30" }
-            ],
-            "tuesday": [
-                { "start": "07:00", "end": "09:00" },
-                { "start": "10:00", "end": "12:30" }
-            ],
-            "wednesday": [
                 { "start": "07:00", "end": "09:00" },
                 { "start": "10:00", "end": "12:00" }
             ],
-            "thursday": [{ "start": "13:00", "end": "15:00" }],
-            "friday": [{ "start": "13:00", "end": "15:00" }],
-            "saturday": []
-        },
-        "sr": {
-            "sunday": [],
-            "monday": [],
-            "tuesday": [],
+            "tuesday": [{ "start": "08:00", "end": "10:00" }],
             "wednesday": [],
-            "thursday": [],
-            "friday": [],
+            "thursday": [{ "start": "08:00", "end": "10:30" }],
+            "friday": [{ "start": "11:00", "end": "13:00" }],
             "saturday": []
         },
-        "ak": {
-            "sunday": [],
-            "monday": [],
-            "tuesday": [],
-            "wednesday": [],
-            "thursday": [],
-            "friday": [],
+        "sb": {
+            "sunday": [{ "start": "06:30", "end": "08:00" }],
+            "monday": [{ "start": "08:30", "end": "10:30" }],
+            "tuesday": [{ "start": "06:30", "end": "08:30" }],
+            "wednesday": [{ "start": "12:00", "end": "14:00" }],
+            "thursday": [{ "start": "06:30", "end": "08:00" }],
+            "friday": [{ "start": "08:00", "end": "09:30" }],
             "saturday": []
         },
-        "as": {
-            "sunday": [],
-            "monday": [],
-            "tuesday": [],
-            "wednesday": [],
-            "thursday": [],
-            "friday": [],
+        "um": {
+            "sunday": [
+                { "start": "08:30", "end": "10:00" },
+                { "start": "10:00", "end": "11:30" }
+            ],
+            "monday": [
+                { "start": "08:00", "end": "09:30" },
+                { "start": "10:30", "end": "12:00" }
+            ],
+            "tuesday": [
+                { "start": "07:00", "end": "08:30" },
+                { "start": "10:00", "end": "11:30" }
+            ],
+            "wednesday": [
+                { "start": "07:00", "end": "08:30" },
+                { "start": "08:30", "end": "10:00" }
+            ],
+            "thursday": [
+                { "start": "10:30", "end": "12:00" },
+                { "start": "13:00", "end": "14:30" }
+            ],
+            "friday": [
+                { "start": "08:30", "end": "10:00" },
+                { "start": "10:00", "end": "11:30" }
+            ],
             "saturday": []
         },
-        "bp": {
-            "sunday": [],
-            "monday": [],
-            "tuesday": [],
-            "wednesday": [],
-            "thursday": [],
-            "friday": [],
-            "saturday": []
-        },
-        "jb": {
-            "sunday": [],
-            "monday": [],
-            "tuesday": [],
-            "wednesday": [],
-            "thursday": [],
-            "friday": [],
-            "saturday": []
-        },
-        "ag": {
-            "sunday": [{ "start": "06:30", "end": "08:30" }],
-            "monday": [{ "start": "06:30", "end": "08:30" }],
-            "tuesday": [],
-            "wednesday": [{ "start": "06:30", "end": "08:30" }],
-            "thursday": [],
-            "friday": [{ "start": "06:30", "end": "08:30" }],
+        "ars": {
+            "sunday": [
+                { "start": "13:00", "end": "14:30" },
+                { "start": "14:30", "end": "16:00" }
+            ],
+            "monday": [{ "start": "08:30", "end": "10:00" }],
+            "tuesday": [
+                { "start": "07:00", "end": "08:30" },
+                { "start": "10:00", "end": "11:30" }
+            ],
+            "wednesday": [
+                { "start": "07:00", "end": "08:30" },
+                { "start": "08:30", "end": "10:00" }
+            ],
+            "thursday": [
+                { "start": "08:30", "end": "10:00" },
+                { "start": "10:00", "end": "11:30" },
+                { "start": "13:00", "end": "14:30" }
+            ],
+            "friday": [
+                { "start": "08:30", "end": "10:00" },
+                { "start": "10:00", "end": "11:30" }
+            ],
             "saturday": []
         }
     }
