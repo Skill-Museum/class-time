@@ -30,6 +30,12 @@
             "name": "Shubham Subedi",
             "department": "Robotics",
             "image": null
+        },
+        {
+            "id": "sk",
+            "name": "Sadhaibha Kunwar",
+            "department": "Development",
+            "image": null
         }
     ],
     "schedules": {
@@ -126,6 +132,39 @@
             ],
             "friday": [
                 { "start": "08:00", "end": "09:30" }
+            ],
+            "saturday": []
+        },
+        "sk": {
+            "sunday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
+            ],
+            "monday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
+            ],
+            "tuesday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
+            ],
+            "wednesday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
+            ],
+            "thursday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
+            ],
+            "friday": [
+                { "start": "06:30", "end": "07:45" },
+                { "start": "07:45", "end": "09:00" },
+                { "start": "09:30", "end": "10:45" }
             ],
             "saturday": []
         }
