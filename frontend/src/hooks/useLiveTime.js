@@ -1,14 +1,19 @@
 import { useState, useEffect } from "react";
 
+// Ticks on each minute boundary so the clock and "live" badges change on time
 export function useLiveTime() {
-    const [now, setNow] = useState(new Date());
+    const [now, setNow] = useState(() => new Date());
 
     useEffect(() => {
-        // Update every minute (60000ms) to trigger re-renders for 'Live Now' indicators
-        const interval = setInterval(() => {
+        let interval;
+        const timeout = setTimeout(() => {
             setNow(new Date());
-        }, 60000);
-        return () => clearInterval(interval);
+            interval = setInterval(() => setNow(new Date()), 60000);
+        }, 60000 - (Date.now() % 60000));
+        return () => {
+            clearTimeout(timeout);
+            clearInterval(interval);
+        };
     }, []);
 
     return now;

@@ -1,7 +1,34 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Palette taken from the Skill Museum logo (public/Skill-Museum.png).
+   brand = logo plum (#9d4587), scaled for text/background use. */
+@theme {
+    --color-brand-50: #fbf3f9;
+    --color-brand-100: #f6e4f1;
+    --color-brand-200: #ecc7e2;
+    --color-brand-300: #dea0cc;
+    --color-brand-400: #d58bc0;
+    --color-brand-500: #b9599f;
+    --color-brand-600: #9d4587;
+    --color-brand-700: #833a71;
+    --color-brand-800: #6b305d;
+    --color-brand-900: #57294c;
+
+    /* Light-mode surfaces: warm off-white instead of pure white, easier on the eyes */
+    --color-paper: #faf7f2;
+    --color-canvas: #ede8df;
+
+    --color-logo-yellow: #eec740;
+    --color-logo-plum: #9d4587;
+    --color-logo-sky: #10aadd;
+    --color-logo-coral: #e27272;
+    --color-logo-orange: #e9a452;
+    --color-logo-green: #71bc7a;
+    --color-logo-indigo: #5a6aa9;
+    --color-logo-teal: #16a36a;
+}
 
 * {
     font-family:
@@ -11,13 +38,38 @@
         sans-serif;
 }
 
-/* Hide scrollbars while keeping scroll functionality */
-.scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+/* Native widgets (scrollbars, select menus) follow the app theme */
+html {
+    color-scheme: light;
 }
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
+html.dark {
+    color-scheme: dark;
+}
+
+/* Thin, theme-tinted scrollbars instead of the chunky OS default */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(100 116 139 / 0.35) transparent;
+}
+.dark * {
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+/* Safari doesn't support scrollbar-color yet */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(100 116 139 / 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background-color: rgb(255 255 255 / 0.18);
 }
 
 /* Smooth scroll */
@@ -27,6 +79,8 @@ html {
 
 /* Custom selection colour */
 ::selection {
-    background: rgba(6, 182, 212, 0.3);
+    background: rgba(157, 69, 135, 0.3);
+}
+.dark ::selection {
     color: white;
 }
